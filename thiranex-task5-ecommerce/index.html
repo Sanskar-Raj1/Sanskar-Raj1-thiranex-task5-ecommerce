@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopSphere - Modern E-Commerce Product Catalog with dynamic filtering, cart management, and responsive architecture.">
+  <title>ShopSphere | E-Commerce Product Catalog</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="navbar" role="banner">
+    <div class="nav-brand">
+      <a href="#catalog" id="nav-home" class="logo">ShopSphere</a>
+    </div>
+
+    <div class="nav-search">
+      <label for="search-input" class="visually-hidden">Search products</label>
+      <input type="search" id="search-input" placeholder="Search laptops, headphones, accessories..." autocomplete="off">
+    </div>
+
+    <nav class="nav-actions" aria-label="Store Navigation">
+      <button type="button" id="view-catalog-btn" class="nav-link active">Catalog</button>
+      <button type="button" id="open-cart-btn" class="cart-trigger" aria-label="Open shopping cart">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <main id="catalog-view" class="container" role="main">
+    <section class="hero-banner">
+      <h1>Curated Tech &amp; Lifestyle Essentials</h1>
+      <p>Explore high-performance gear with instant filtering and seamless cart checkout.</p>
+    </section>
+
+    <section class="controls-section" aria-label="Product Filters and Sorting">
+      <div class="category-filters" role="group" aria-label="Filter by category">
+        <button type="button" class="filter-chip active" data-category="all">All Products</button>
+        <button type="button" class="filter-chip" data-category="electronics">Electronics</button>
+        <button type="button" class="filter-chip" data-category="audio">Audio</button>
+        <button type="button" class="filter-chip" data-category="accessories">Accessories</button>
+      </div>
+
+      <div class="sort-box">
+        <label for="sort-select">Sort by:</label>
+        <select id="sort-select">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="product-grid" class="product-grid" aria-label="Product Catalog"></section>
+  </main>
+
+  <section id="checkout-view" class="container hidden" aria-label="Order Checkout">
+    <div class="checkout-card">
+      <button type="button" id="back-to-shop" class="btn-secondary">Back to Catalog</button>
+      <h2>Order Summary &amp; Checkout</h2>
+      <div id="checkout-items" class="checkout-items"></div>
+      <div class="checkout-total-row">
+        <span>Total Payable Amount:</span>
+        <strong id="checkout-total">₹0</strong>
+      </div>
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-row">
+          <label for="customer-name">Full Name *</label>
+          <input type="text" id="customer-name" required placeholder="Sanskar Raj">
+        </div>
+        <div class="form-row">
+          <label for="customer-address">Delivery Address *</label>
+          <input type="text" id="customer-address" required placeholder="Greater Noida, Uttar Pradesh">
+        </div>
+        <button type="submit" class="btn-primary full-btn">Place Order</button>
+      </form>
+    </div>
+  </section>
+
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button type="button" id="close-cart-btn" class="close-btn" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="subtotal-row">
+        <span>Subtotal:</span>
+        <strong id="cart-subtotal">₹0</strong>
+      </div>
+      <button type="button" id="proceed-checkout-btn" class="btn-primary full-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay hidden"></div>
+
+  <footer class="footer" role="contentinfo">
+    <p>&copy; 2026 ShopSphere Capstone Project | Built by Sanskar Raj</p>
+  </footer>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
